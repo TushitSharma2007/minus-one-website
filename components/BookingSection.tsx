@@ -166,6 +166,10 @@ useEffect(() => {
     };
 
     const rzp = new (window as any).Razorpay(options);
+    rzp.on("payment.failed", () => {
+      toast.error("Payment failed. Please try again.");
+      setSubmitting(false);
+    });
     rzp.open();
 
   } catch (err) {
@@ -174,7 +178,17 @@ useEffect(() => {
   }
 };
 
-  const reset = () => { setStep(1);setSel(null);setDate(todayStr());setSlot(null);setDur(1);setName("");setPhone("");setConfirmed(null); };
+  const reset = () => {
+  setStep(1);
+  setSel(null);
+  setDate(todayStr());
+  setSlot(null);
+  setDur(1);
+  setName("");
+  setPhone("");
+  setConfirmed(null);
+  setSubmitting(false);
+};
 
   return (
     <>
